@@ -1,162 +1,180 @@
-// SPA Routing Logic
-function navigate(sectionId) {
-  // Update Links
-  document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-  document.querySelector(`[data-target="${sectionId}"]`).classList.add('active');
-  
-  // Update Sections
-  document.querySelectorAll('.section-container').forEach(el => {
-    el.classList.remove('active');
-    void el.offsetWidth; // Force re-flow to restart CSS animations
-  });
-  document.getElementById(sectionId).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+/* Onur Keleş — site behaviour
+   - Hash-based sections (#publications etc.): links are shareable and Back works
+   - Light/dark theme toggle (follows the system until the visitor picks one)
+   - Mobile menu, BibTeX dialog, figure lightbox, copy-email
+*/
+(function () {
+  'use strict';
 
-// Tooltip Copy Logic
-function copyEmail(e, email) {
-  e.preventDefault();
-  navigator.clipboard.writeText(email).then(() => {
-    const el = e.currentTarget;
-    const originalHTML = el.innerHTML;
-    el.innerHTML = 'Copied! <i class="fa-solid fa-check"></i>';
-    setTimeout(() => { el.innerHTML = originalHTML; }, 2000);
-  });
-}
+  /* Footer year updates itself every January */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// BibTeX Modal Logic
-const modal = document.getElementById('bibtexModal');
-const modalText = document.getElementById('bibtexText');
-const copyBtn = document.getElementById('copyBtn');
-const closeBtn = document.getElementById('closeModal');
+  /* ---------------- Sections / routing ---------------- */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var ids = pages.map(function (p) { return p.id.replace('page-', ''); });
+  var sidebar = document.querySelector('.sidebar');
+  var menuToggle = document.getElementById('menuToggle');
+  var firstLoad = true;
 
-document.querySelectorAll('.bibtex-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    modalText.textContent = btn.getAttribute('data-bibtex');
-    modal.style.display = 'flex';
-  });
-});
-
-function closeModal() {
-  modal.style.display = 'none';
-  copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy to Clipboard';
-}
-closeBtn.addEventListener('click', closeModal);
-window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-copyBtn.addEventListener('click', () => {
-  navigator.clipboard.writeText(modalText.textContent).then(() => {
-    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-  });
-});
-
-// Complex Canvas 3-Stage Animation (Super-Res -> Diffusion Noise -> Gaussian Splatting)
-(function initAIAnimation() {
-  const canvas = document.getElementById('aiCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const W = canvas.width, H = canvas.height;
-  
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = W; offCanvas.height = H;
-  const octx = offCanvas.getContext('2d');
-  
-  const img = new Image();
-  img.src = 'assets/ok.png';
-  
-  let animationFrameId;
-  let frameCount = 0;
-  
-  img.onload = () => {
-    // Calculate aspect ratio to crop center
-    const scale = Math.max(W / img.width, H / img.height);
-    const x = (W / 2) - (img.width / 2) * scale * 0.975;
-    const y = (H / 2) - (img.height / 2) * scale * 0.75;
-    octx.drawImage(img, x, y, img.width * scale, img.height * scale);
-    octx.font = '800 36px Schibsted Grotesk';
-    octx.fillStyle = '#ffffff';
-    octx.textAlign = 'center';
-    requestAnimationFrame(renderLoop);
-  };
-  
-  img.onerror = () => {
-    octx.fillStyle = '#151A23'; octx.fillRect(0, 0, W, H);
-    octx.font = '800 40px Schibsted Grotesk';
-    octx.fillStyle = '#4A6FFF'; octx.textAlign = 'center';
-    octx.fillText('ONUR', W/2, H/2);
-    requestAnimationFrame(renderLoop);
-  };
-
-  function drawPixelated(blockSize) {
-    if (blockSize <= 1) { ctx.drawImage(offCanvas, 0, 0); return; }
-    const temp = document.createElement('canvas');
-    temp.width = Math.ceil(W / blockSize); temp.height = Math.ceil(H / blockSize);
-    const tctx = temp.getContext('2d');
-    tctx.imageSmoothingEnabled = true;
-    tctx.drawImage(offCanvas, 0, 0, temp.width, temp.height);
-    
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0,0,W,H);
-    ctx.drawImage(temp, 0, 0, temp.width, temp.height, 0, 0, W, H);
-  }
-
-  function drawNoisy(alpha) {
-    ctx.drawImage(offCanvas, 0, 0);
-    if(alpha <= 0) return;
-    const imgData = ctx.getImageData(0,0,W,H);
-    const data = imgData.data;
-    for(let i=0; i<data.length; i+=4) {
-      const noise = (Math.random() - 0.5) * 255 * alpha;
-      data[i] = Math.min(255, Math.max(0, data[i] + noise));
-      data[i+1] = Math.min(255, Math.max(0, data[i+1] + noise));
-      data[i+2] = Math.min(255, Math.max(0, data[i+2] + noise));
-    }
-    ctx.putImageData(imgData, 0, 0);
-  }
-
-  const splats = [];
-  for(let i=0; i<150; i++){
-    splats.push({ x: Math.random() * W, y: Math.random() * H, maxR: 15 + Math.random() * 75, offset: Math.random() * 100 });
-  }
-
-  function drawSplats(progress, isDestruct) {
-    ctx.drawImage(offCanvas, 0, 0);
-    ctx.globalCompositeOperation = isDestruct ? 'destination-out' : 'source-over';
-    
-    if(!isDestruct) { ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation = 'source-over'; }
-
-    splats.forEach(s => {
-      let r = Math.max(0, (progress * 150) - s.offset);
-      r = Math.min(r, s.maxR);
-      
-      if (r > 0) {
-        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r);
-        grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI*2); ctx.fill();
-      }
+  function show(id) {
+    if (ids.indexOf(id) === -1) id = 'home';
+    pages.forEach(function (p) {
+      var on = p.id === 'page-' + id;
+      p.hidden = !on;
+      p.classList.remove('enter');
+      if (on && !firstLoad) { void p.offsetWidth; p.classList.add('enter'); }
+    });
+    links.forEach(function (a) {
+      var on = a.getAttribute('data-target') === id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
 
-    if(!isDestruct) { ctx.globalCompositeOperation = 'source-in'; ctx.drawImage(offCanvas, 0, 0); }
-    ctx.globalCompositeOperation = 'source-over';
+    var titles = {
+      home: 'Onur Keleş, Ph.D. — AI Researcher',
+      publications: 'Publications — Onur Keleş',
+      experience: 'Experience — Onur Keleş',
+      education: 'Education — Onur Keleş',
+      research: 'Research & Service — Onur Keleş',
+      awards: 'Achievements & Awards — Onur Keleş',
+      skills: 'Skills — Onur Keleş',
+      beyond: 'Beyond Research — Onur Keleş'
+    };
+    document.title = titles[id] || titles.home;
+
+    if (!firstLoad) {
+      window.scrollTo(0, 0);
+      var heading = document.querySelector('#page-' + id + ' h1');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    }
+    closeMenu();
+    firstLoad = false;
   }
 
-  function renderLoop() {
-    drawPixelated(1); return;
-    
-    frameCount++;
-    const cycle = frameCount % 1100; 
+  function current() { return (location.hash || '#home').slice(1); }
+  window.addEventListener('hashchange', function () { show(current()); });
+  show(current());
 
-    if (cycle < 150) { drawPixelated(Math.max(1, (cycle / 150) * 30)); }
-    else if (cycle < 300) { drawPixelated(Math.max(1, 30 - (cycle / 300 * 30))); }
-    else if (cycle < 400) { drawPixelated(1); }
-    else if (cycle < 500) { drawNoisy((cycle - 400) / 25); }
-    else if (cycle < 600) { drawNoisy(4 - ((cycle - 500) / 25)); }
-    else if (cycle < 700) { drawNoisy(0); }
-    else if (cycle < 850) { drawSplats((cycle - 700) / 150, true); }
-    else if (cycle < 1000) { drawSplats((cycle - 850) / 150, false); }
-    else { drawPixelated(1); }
-
-    animationFrameId = requestAnimationFrame(renderLoop);
+  /* ---------------- Mobile menu ---------------- */
+  function closeMenu() {
+    if (!sidebar) return;
+    sidebar.classList.remove('open');
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
   }
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      var open = !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuToggle.innerHTML = open
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    });
+  }
+
+  /* ---------------- Theme ---------------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+
+  function setLabel() {
+    if (!themeBtn) return;
+    themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  setLabel();
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      setLabel();
+    });
+  }
+  // Follow system changes unless the visitor chose a theme explicitly
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var onSystemChange = function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (saved) return;
+    root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    setLabel();
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+
+  /* ---------------- Clipboard helper ---------------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  /* ---------------- Copy email ---------------- */
+  document.querySelectorAll('.copy-email').forEach(function (btn) {
+    var original = btn.innerHTML;
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-email')).then(function () {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied</span>';
+        setTimeout(function () { btn.innerHTML = original; }, 1800);
+      });
+    });
+  });
+
+  /* ---------------- Dialog helpers ---------------- */
+  function wireDialog(d) {
+    if (!d) return;
+    d.querySelectorAll('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { d.close(); });
+    });
+    // Click on the backdrop closes the dialog
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  }
+
+  /* ---------------- BibTeX ---------------- */
+  var bibModal = document.getElementById('bibtexModal');
+  var bibText = document.getElementById('bibtexText');
+  var bibCopy = document.getElementById('copyBibtex');
+  var bibCopyLabel = bibCopy ? bibCopy.innerHTML : '';
+  wireDialog(bibModal);
+
+  document.querySelectorAll('.bibtex-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      bibText.textContent = btn.getAttribute('data-bibtex');
+      bibCopy.innerHTML = bibCopyLabel;
+      bibModal.showModal();
+    });
+  });
+  if (bibCopy) {
+    bibCopy.addEventListener('click', function () {
+      copyText(bibText.textContent).then(function () {
+        bibCopy.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+      });
+    });
+  }
+
+  /* ---------------- Figure lightbox ---------------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  wireDialog(lightbox);
+  if (lightboxImg) lightboxImg.addEventListener('click', function () { lightbox.close(); });
+
+  document.querySelectorAll('.pub-fig').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      var img = fig.querySelector('img');
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.showModal();
+    });
+  });
 })();

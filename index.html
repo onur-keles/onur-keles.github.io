@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onur Keleş, Ph.D.</title>
-<meta name="description" content="Onur Keleş — AI Researcher. Non-linear neuron models, image & video super-resolution, learned compression, generative video synthesis, Gaussian splatting.">
+<title>Onur Keleş, Ph.D. — AI Researcher</title>
+<meta name="description" content="Onur Keleş — AI researcher in computer vision. Non-linear neuron models (Padé neurons), image and video super-resolution, learned compression, generative video synthesis and Gaussian splatting.">
+<meta name="author" content="Onur Keleş">
+
+<!-- Google Analytics (also used to verify the site in Google Search Console: keep it in the <head>) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78B1Y1FB1J"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -12,272 +15,241 @@
   gtag('js', new Date());
   gtag('config', 'G-78B1Y1FB1J');
 </script>
+<link rel="canonical" href="https://onur-keles.github.io/">
+
+<!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Onur Keleş, Ph.D. — AI Researcher">
+<meta property="og:description" content="AI researcher in computer vision: neuron models, super-resolution, learned compression and generative video.">
+<meta property="og:url" content="https://onur-keles.github.io/">
+<meta property="og:image" content="https://onur-keles.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1218" media="(prefers-color-scheme: dark)">
+
+<!-- Apply the saved or system theme before first paint (prevents a flash) -->
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-sans.css">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 <link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Onur Keleş",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Media Research Lead",
+  "worksFor": { "@type": "Organization", "name": "VidRush AI Studios" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Koç University" },
+    { "@type": "CollegeOrUniversity", "name": "Boğaziçi University" }
+  ],
+  "url": "https://onur-keles.github.io/",
+  "image": "https://onur-keles.github.io/assets/ok.webp",
+  "sameAs": [
+    "https://scholar.google.com/citations?user=epVJoggAAAAJ",
+    "https://github.com/onur-keles",
+    "https://orcid.org/0000-0002-1185-1447",
+    "https://arxiv.org/a/keles_o_1",
+    "https://linkedin.com/in/onurkeles552"
+  ]
+}
+</script>
 </head>
 <body>
 
-<aside class="sidebar">
-  <div class="sidebar-header">
-    <div class="sidebar-mark">Onur Keleş</div>
-  </div>
-  <nav id="navMenu">
-    <a onclick="navigate('home')" class="nav-link active" data-target="home">Home</a>
-    <a onclick="navigate('education')" class="nav-link" data-target="education">Education</a>
-    <a onclick="navigate('experience')" class="nav-link" data-target="experience">Work Experience</a>
-    <a onclick="navigate('publications')" class="nav-link" data-target="publications">Publications</a>
-    <a onclick="navigate('projects')" class="nav-link" data-target="projects">Research Projects</a>
-    <a onclick="navigate('service')" class="nav-link" data-target="service">Professional Service</a>
-    <a onclick="navigate('presentations')" class="nav-link" data-target="presentations">Presentations</a>
-    <a onclick="navigate('awards')" class="nav-link" data-target="awards">Achievements and Awards</a>
-    <a onclick="navigate('skills')" class="nav-link" data-target="skills">Skills and Abilities</a>
-    <a onclick="navigate('community')" class="nav-link" data-target="community">Community Involvement</a>
-    <a onclick="navigate('hobbies')" class="nav-link" data-target="hobbies">Hobbies</a>
-  </nav>
-</aside>
-
-<div class="bg-blobs">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-  <div class="blob blob-4"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <span class="blob blob-4"></span>
 </div>
 
-<main class="content-wrapper">
+<!-- ============================== SIDEBAR / TOP BAR ============================== -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <a href="#home" class="brand">Onur Keleş</a>
+    <p class="brand-sub">AI Researcher · Computer Vision</p>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </div>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                            HOME                                                       -->
-  <!-- ===================================================================================================================== -->
-  <section id="home" class="section-container active">
-    <div class="hero-layout reveal">
-      <div class="hero-canvas-container">
-        <canvas id="aiCanvas" width="300" height="300"></canvas>
-      </div>
+  <nav id="navMenu" aria-label="Sections">
+    <a href="#home" class="nav-link" data-target="home">Home</a>
+    <a href="#publications" class="nav-link" data-target="publications">Publications</a>
+    <a href="#experience" class="nav-link" data-target="experience">Experience</a>
+    <a href="#education" class="nav-link" data-target="education">Education</a>
+    <a href="#research" class="nav-link" data-target="research">Research &amp; Service</a>
+    <a href="#awards" class="nav-link" data-target="awards">Achievements &amp; Awards</a>
+    <a href="#skills" class="nav-link" data-target="skills">Skills</a>
+    <a href="#beyond" class="nav-link" data-target="beyond">Beyond Research</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="icon-links">
+      <a href="https://scholar.google.com/citations?user=epVJoggAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://orcid.org/0000-0002-1185-1447" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid"></i></a>
+      <a href="https://arxiv.org/a/keles_o_1" target="_blank" rel="noopener" aria-label="arXiv" title="arXiv"><i class="ai ai-arxiv"></i></a>
+      <a href="https://github.com/onur-keles" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+    <div class="icon-links">
+      <a href="https://linkedin.com/in/onurkeles552" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="mailto:onur.keles.552@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+      <span class="theme-swap" aria-hidden="true">
+        <span class="when-light"><i class="fa-solid fa-moon"></i> Dark mode</span>
+        <span class="when-dark"><i class="fa-solid fa-sun"></i> Light mode</span>
+      </span>
+    </button>
+  </div>
+</aside>
+
+<main id="main" class="content">
+
+  <!-- ===================================== HOME ===================================== -->
+  <section id="page-home" class="page" aria-labelledby="home-title">
+    <div class="hero">
+      <img class="portrait" src="assets/ok.webp" width="480" height="637" alt="Portrait of Onur Keleş">
       <div class="hero-text">
-        <h1>Onur Keleş</h1>
-        <p class="bio-paragraph">
-          I am an AI researcher working in computer vision, with a strong interest in new paradigms, neuron models and architecture blocks. I was previously a Senior AI Research Scientist at Codeway Digital Services. I received my Ph.D. degree in Electrical and Electronics Engineering from Koç University, while working at the Koç University İş Bankası Artificial Intelligence (KUIS AI) Center. My doctoral research focused on non-linear neuron modeling using Padé approximants, with direct applications to single-image super-resolution and image compression. Prior to my Ph.D., I received my M.Sc. and B.Sc. degrees in Electrical and Electronics Engineering from Boğaziçi University, establishing a strong foundation in signal processing.
-        </p>
+        <h1 id="home-title" class="hero-name">Onur Keleş<span class="hero-suffix">, Ph.D.</span></h1>
+        <p class="hero-role">Media Research Lead at <a href="https://vidrush.ai/" target="_blank" rel="noopener">VidRush AI Studios</a></p>
+        <div class="accent-bar" aria-hidden="true"></div>
       </div>
     </div>
 
-    <div class="research-paragraph reveal delay-1">
-      <strong>Research Interests:</strong>
-      <br>New model/learning paradigms · Non-linear neuron models
-      <br>Image and video super-resolution · Learned image compression
-      <br>Generative video synthesis (talking-head generation, lip synchronization)
-      <br>Gaussian splatting
+    <p class="lead">
+      I am an AI researcher working in computer vision, with a strong interest in new learning paradigms,
+      neuron models and architecture blocks.
+    </p>
+
+    <div class="actions">
+      <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> CV</a>
+      <a href="https://scholar.google.com/citations?user=epVJoggAAAAJ" target="_blank" rel="noopener" class="btn"><i class="ai ai-google-scholar"></i> Scholar</a>
+      <a href="https://github.com/onur-keles" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="https://orcid.org/0000-0002-1185-1447" target="_blank" rel="noopener" class="btn"><i class="ai ai-orcid"></i> ORCID</a>
+      <a href="https://arxiv.org/a/keles_o_1" target="_blank" rel="noopener" class="btn"><i class="ai ai-arxiv"></i> arXiv</a>
+      <a href="https://linkedin.com/in/onurkeles552" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+    <div class="contact-line">
+      <a href="mailto:onur.keles.552@gmail.com" class="email-link"><i class="fa-solid fa-envelope"></i> onur.keles.552@gmail.com</a>
+      <button class="copy-email" type="button" data-email="onur.keles.552@gmail.com" aria-label="Copy email address">
+        <i class="fa-regular fa-copy"></i><span>Copy</span>
+      </button>
+      <span class="location"><i class="fa-solid fa-location-dot"></i> İstanbul, Türkiye</span>
     </div>
 
-    <div class="btn-group reveal delay-2">
-      <span class="btn-label" style="font-weight: bolder; color: var(--ink);">Links:</span>
-      <a href="assets/cv.pdf" target="_blank" class="btn"><i class="fa-solid fa-file-pdf"></i> CV</a>
-      <a href="https://scholar.google.com/citations?user=epVJoggAAAAJ" target="_blank" class="btn"><i class="ai ai-google-scholar"></i> Scholar</a>
-      <a href="https://github.com/onur-keles" target="_blank" class="btn"><i class="fa-brands fa-github"></i> GitHub</a>
-      <a href="https://orcid.org/0000-0002-1185-1447" target="_blank" class="btn"><i class="ai ai-orcid"></i> ORCID</a>
-      <a href="https://arxiv.org/a/keles_o_1" target="_blank" class="btn"><i class="ai ai-arxiv"></i> arXiv</a>
+    <h2 class="section-title">At a Glance</h2>
+    <div class="glance">
+      <article class="glance-card">
+        <div class="glance-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></div>
+        <p class="glance-label">Currently</p>
+        <h3>Media Research Lead, VidRush AI Studios</h3>
+        <p>Leading and growing the research engineering team for post-training of open video and image models.</p>
+      </article>
+      <article class="glance-card">
+        <div class="glance-icon" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></div>
+        <p class="glance-label">Doctoral research</p>
+        <h3>Ph.D., Koç University · KUIS AI Center</h3>
+        <p>Padé neurons (Paons): non-linear neuron models based on Padé approximants, applied to single-image super-resolution and image compression. Advised by Prof. A. Murat Tekalp.</p>
+      </article>
+      <article class="glance-card">
+        <div class="glance-icon" aria-hidden="true"><i class="fa-solid fa-face-smile"></i></div>
+        <p class="glance-label">Industry research</p>
+        <h3>Senior AI Research Scientist, Codeway</h3>
+        <p>Lip synchronization, video dubbing and talking-head generation by post-training an open-source frontier model.</p>
+      </article>
+      <article class="glance-card">
+        <div class="glance-icon" aria-hidden="true"><i class="fa-solid fa-signal"></i></div>
+        <p class="glance-label">Foundations</p>
+        <h3>M.Sc. &amp; B.Sc., Boğaziçi University</h3>
+        <p>Electrical and electronics engineering with a focus on signal and image processing, including vision correction for the visually impaired.</p>
+      </article>
     </div>
 
-    <div class="btn-group reveal delay-3">
-      <span class="btn-label" style="font-weight: bolder; color: var(--ink);">Contact:</span>
-      <div class="tooltip-wrapper">
-        <a href="mailto:onur.keles.552@gmail.com" class="btn"><i class="fa-solid fa-envelope"></i> Email</a>
-        <span class="tooltip-text" onclick="copyEmail(event, 'onur.keles.552@gmail.com')">
-          onur.keles.552@gmail.com <i class="fa-regular fa-copy"></i>
-        </span>
-      </div>
-      <a href="https://linkedin.com/in/onurkeles552" target="_blank" class="btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-      <a class="btn"><i class="fa fa-map-marker-alt"></i> İstanbul, Türkiye</a>
-    </div>
-  </section>
+    <h2 class="section-title">Research Interests</h2>
+    <ul class="interests">
+      <li><i class="fa-solid fa-diagram-project"></i>New model and learning paradigms</li>
+      <li><i class="fa-solid fa-wave-square"></i>Non-linear neuron models</li>
+      <li><i class="fa-solid fa-up-right-and-down-left-from-center"></i>Image and video super-resolution</li>
+      <li><i class="fa-solid fa-file-zipper"></i>Learned image compression</li>
+      <li><i class="fa-solid fa-face-smile"></i>Generative video synthesis (talking heads, lip sync)</li>
+      <li><svg class="splat-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="sg1"><stop offset="0" stop-color="#2E50E9" stop-opacity="0.95"/><stop offset=".45" stop-color="#2E50E9" stop-opacity="0.71"/><stop offset="1" stop-color="#2E50E9" stop-opacity="0"/></radialGradient><radialGradient id="sg2"><stop offset="0" stop-color="#00AAFF" stop-opacity="0.95"/><stop offset=".45" stop-color="#00AAFF" stop-opacity="0.71"/><stop offset="1" stop-color="#00AAFF" stop-opacity="0"/></radialGradient><radialGradient id="sg3"><stop offset="0" stop-color="#60B991" stop-opacity="0.9"/><stop offset=".45" stop-color="#60B991" stop-opacity="0.68"/><stop offset="1" stop-color="#60B991" stop-opacity="0"/></radialGradient><radialGradient id="sg4"><stop offset="0" stop-color="#F1AD45" stop-opacity="0.95"/><stop offset=".45" stop-color="#F1AD45" stop-opacity="0.71"/><stop offset="1" stop-color="#F1AD45" stop-opacity="0"/></radialGradient><radialGradient id="sg5"><stop offset="0" stop-color="#FFD61C" stop-opacity="0.9"/><stop offset=".45" stop-color="#FFD61C" stop-opacity="0.68"/><stop offset="1" stop-color="#FFD61C" stop-opacity="0"/></radialGradient></defs>
+          <ellipse cx="14" cy="14" rx="12" ry="5" fill="url(#sg1)" transform="rotate(-35 14 14)"/>
+          <ellipse cx="27" cy="12" rx="9" ry="4" fill="url(#sg2)" transform="rotate(25 27 12)"/>
+          <ellipse cx="19" cy="24" rx="10" ry="4.6" fill="url(#sg3)" transform="rotate(70 19 24)"/>
+          <ellipse cx="28" cy="28" rx="10" ry="4.2" fill="url(#sg4)" transform="rotate(-20 28 28)"/>
+          <ellipse cx="10" cy="30" rx="7" ry="3.6" fill="url(#sg5)" transform="rotate(35 10 30)"/>
+        </svg>Gaussian splatting</li>
+    </ul>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                       EDUCATION                                                       -->
-  <!-- ===================================================================================================================== -->
-  <section id="education" class="section-container">
-    <h1 class="page-title reveal">Education</h1>
-    <div class="timeline">
-      <div class="timeline-item reveal delay-1">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2019 — March 2025</span>
-        <h3 class="timeline-title">Ph.D. in Electrical & Electronics Engineering</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.ku.edu.tr/" target="_blank" class="timeline-subtitle">Koç University</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Dissertation: <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=5NNqZKwwGohPh6_KCcfp-s_6RyT8sqjYxtiJgLG-I-HWt4wwnRNeF3UEHV9FEI5C" class="timeline-desc">Non-linear Neuron Modeling using Padé Approximants with Applications to Single Image Super-Resolution and Image Compression</a>
-          <br>· Focused on developing novel neuron models and used it for image super-resolution, compression and classification. 
-          <br>· Advised by <a href="https://mysite.ku.edu.tr/mtekalp/" target="_blank" class="timeline-desc">Prof. A. Murat Tekalp</a>. 
-          <br>· Graduated with GPA: 4.0/4.0.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-2">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2016 — August 2019</span>
-        <h3 class="timeline-title">M.Sc. in Electrical & Electronics Engineering</h3>
-        <h4 class="timeline-subtitle"><a href="https://bogazici.edu.tr/" target="_blank" class="timeline-subtitle">Boğaziçi University</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Thesis: <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=aEzj_IdWAsjiSAfK3qwrBm_7wooHe7EWZp8nR6rc6x3UgXBmhBaKoEnwmJn4oHup" class="timeline-desc">Vision Correction for the Visually Impaired via Digital Image Processing</a>
-          <br>· Specialized in image processing techniques for improving the perceived image quality by the visually impaired.
-          <br>· Graduated with GPA: 3.5/4.0.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-3">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2010 — June 2016</span>
-        <h3 class="timeline-title">B.Sc. in Electrical & Electronics Engineering</h3>
-        <h4 class="timeline-subtitle"><a href="https://bogazici.edu.tr/" target="_blank" class="timeline-subtitle">Boğaziçi University</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Design Project: Automatic Punctuation Generation for Turkish
-          <br>· Specialized in signal and image processing techniques.
-          <br>· Graduated with GPA: 3.24/4.0.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-4">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">February 2014 — July 2014</span>
-        <h3 class="timeline-title">Exchange Program for Chinese Language and Culture</h3>
-        <h4 class="timeline-subtitle">Shanghai University, Shanghai, China</h4>
-        <p class="timeline-desc">
-          · Chinese language and culture education.
-          <br>· Completed with score: 90/100.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-5">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2006 — June 2010</span>
-        <h3 class="timeline-title">Mathematics and Science Track</h3>
-        <h4 class="timeline-subtitle">Aksaray Science High School, Aksaray, Türkiye</h4>
-        <p class="timeline-desc">
-          · Second place graduation ranking.
-          <br>· Graduated with score: 92.52/100.
-        </p>
-      </div>
+    <div class="section-head">
+      <h2 class="section-title">Selected Publications</h2>
+      <a href="#publications" class="more-link">All publications <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-  </section>
-
-  <!-- ===================================================================================================================== -->
-  <!--                                                     EXPERIENCE                                                        -->
-  <!-- ===================================================================================================================== -->
-  <section id="experience" class="section-container">
-    <h1 class="page-title reveal">Work Experience</h1>
-    <div class="timeline">
-      <div class="timeline-item reveal delay-1">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">February 2024 — June 2026</span>
-        <h3 class="timeline-title">Senior AI Research Scientist</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.codeway.co/" target="_blank" class="timeline-subtitle">Codeway Digital Services</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Led a 4-person team to develop and improve lip synchronization, video dubbing, and talking head generation solutions by post-training an open-source frontier model.
-          <br>· Together with the team, increased head video generation from 90 FPS to 2800 FPS with enhanced fidelity using Gaussian splatting, providing the ability for real-time deployment.
-      </p>
-      </div>
-      <div class="timeline-item reveal delay-2">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">February 2023 — February 2024</span>
-        <h3 class="timeline-title">AI Research Scientist</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.codeway.co/" target="_blank" class="timeline-subtitle">Codeway Digital Services</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Developed a fast, efficient solution for multi-face recognition and separation for identity-specific face generation.
-          <br>· In a team, improved the naturalness of a face reenactment model outputs.
-          <br>· Contributed to products: Pixelup, Retake, FaceDance.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-3">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">October 2022 — February 2023</span>
-        <h3 class="timeline-title">AI Research Scientist (Part-time)</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.codeway.co/" target="_blank" class="timeline-subtitle">Codeway Digital Services</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Doubled the output resolution of a top-chart mobile application for face image enhancement, improving image clarity.
-          <br>· Contributed to products: Pixelup.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-4">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">October 2022 — March 2025</span>
-        <h3 class="timeline-title">Doctoral Researcher (Part-time)</h3>
-        <h4 class="timeline-subtitle"><a href="https://ai.ku.edu.tr/" target="_blank" class="timeline-subtitle">Koç University İş Bankası Artificial Intelligence (KUIS AI) Center</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Proposed a novel, inherently non-linear neuron model, applied the model to super-resolution and image compression problems, resulting in a published conference paper and a journal paper.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-5">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2019 — October 2022</span>
-        <h3 class="timeline-title">Doctoral Researcher</h3>
-        <h4 class="timeline-subtitle"><a href="https://ai.ku.edu.tr/" target="_blank" class="timeline-subtitle">Koç University İş Bankası Artificial Intelligence (KUIS AI) Center</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Advanced research on non-linear neuron models in super-resolution and image compression, published three conference papers detailing research outcomes.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-6">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">February 2016 — June 2016</span>
-        <h3 class="timeline-title">Software Specialist (Part-time)</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.sestek.com/tr" target="_blank" class="timeline-subtitle">Speech-Enabled Software Technologies (SESTEK)</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Initiated development of text-to-speech (TTS) software, and prepared a dictionary, for Chinese language.
-          <br>· Enhanced automatic punctuation generation for Turkish text produced by speech-to-text (STT) software.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-7">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">August 2015 — September 2015</span>
-        <h3 class="timeline-title">Software Engineering Intern</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.sestek.com/tr" target="_blank" class="timeline-subtitle">Speech-Enabled Software Technologies (SESTEK)</a>, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Worked in the R&D department to code software for automatic punctuation of speech-to-text transcriptions from scratch.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-8">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">June 2015 — July 2015</span>
-        <h3 class="timeline-title">Engineering Intern</h3>
-        <h4 class="timeline-subtitle">Huawei Communication, İstanbul, Türkiye</h4>
-        <p class="timeline-desc">
-          · Contributed to the Network Technology Department (NTD) by working on gigabit passive optical network (GPON) technology.
-        </p>
-      </div>
-      <div class="timeline-item reveal delay-9">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">August 2014 — September 2014</span>
-        <h3 class="timeline-title">Engineering Intern</h3>
-        <h4 class="timeline-subtitle"><a href="https://www.aselsan.com/tr" target="_blank" class="timeline-subtitle">ASELSAN Military Electronic Corporation</a>, Ankara, Türkiye</h4>
-        <p class="timeline-desc">
-          · Assisted the REHİS-SMD-EHKK System Engineering Department.
-          <br>· Implemented an algorithm for compressive sampling with potential radar applications.
-        </p>
-      </div>
-    </div>
-  </section>
-  
-  <!-- ===================================================================================================================== -->
-  <!--                                                   PUBLICATIONS                                                        -->
-  <!-- ===================================================================================================================== -->
-  <section id="publications" class="section-container">
-    <h1 class="page-title reveal">Publications</h1>
-    <div class="pub-list">
-      
-      <div class="pub-card reveal delay-1">
-        <div class="pub-media">
-          <img src="assets/paon_tip_img.png" alt="Abstract visualization of Padé Neurons">
+    <ol class="selected-pubs">
+      <li>
+        <span class="venue-chip">IEEE TIP 2026</span>
+        <div>
+          <a href="https://doi.org/10.1109/TIP.2026.3653202" target="_blank" rel="noopener" class="sp-title">Padé Neurons for Efficient Neural Models</a>
+          <div class="sp-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</div>
         </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/TIP.2026.3653202" target="_blank">Padé Neurons for Efficient Neural Models</a></h3>
-          <div class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</div>
-          <div class="pub-venue">IEEE Transactions on Image Processing (TIP), 2026</div>
-          <div class="pub-desc">
-            Extension of ICIP 2024 paper. In our experiments, we replace classic neurons in some well-known neural image super-resolution, compression, and classification models based on the ResNet architecture with Paons, and demonstrate that neural models built by Paons provide better or equal performance than their classic counterparts with a smaller number of layers.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh">Journal</span>
-            <button class="tag bibtex-btn" data-bibtex="@article{keles2026pade,
+      </li>
+      <li>
+        <span class="venue-chip">ICIP 2024</span>
+        <div>
+          <a href="https://doi.org/10.1109/ICIP51287.2024.10648214" target="_blank" rel="noopener" class="sp-title">Paon: A New Neuron Model Using Padé Approximants</a>
+          <div class="sp-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</div>
+        </div>
+      </li>
+      <li>
+        <span class="venue-chip">ICIP 2021</span>
+        <div>
+          <a href="https://doi.org/10.1109/ICIP42928.2021.9506260" target="_blank" rel="noopener" class="sp-title">Self-Organized Residual Blocks for Image Super-Resolution</a>
+          <div class="sp-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp, Junaid Malik, Serkan Kıranyaz</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================================= PUBLICATIONS ================================= -->
+  <section id="page-publications" class="page" aria-labelledby="pub-title" hidden>
+    <h1 id="pub-title" class="page-title" tabindex="-1">Publications</h1>
+
+    <h2 class="year">2026</h2>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: Padé neuron block diagram">
+        <img src="assets/paon_tip_img.webp" width="1200" height="495" loading="lazy" alt="Block diagram of a Padé neuron (Paon) layer with numerator and denominator polynomial branches">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/TIP.2026.3653202" target="_blank" rel="noopener">Padé Neurons for Efficient Neural Models</a></h3>
+        <p class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</p>
+        <p class="pub-venue"><span class="badge badge-journal">Journal</span> IEEE Transactions on Image Processing (TIP), vol. 35, 2026</p>
+        <p class="pub-desc">Extends our ICIP 2024 paper. We replace classic neurons with Paons in well-known ResNet-based models for image super-resolution, compression and classification, and show that Paon-based models match or outperform their classic counterparts with fewer layers.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/TIP.2026.3653202" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="https://arxiv.org/abs/2601.04005" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2601.04005" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@article{keles2026pade,
   title={Padé Neurons for Efficient Neural Models},
   author={Kele{\s}, Onur and Tekalp, A. Murat},
   journal={IEEE Transactions on Image Processing},
@@ -287,25 +259,26 @@
   publisher={IEEE},
   doi={10.1109/TIP.2026.3653202}
 }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-2">
-        <div class="pub-media">
-          <img src="assets/paon_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP51287.2024.10648214" target="_blank">Paon: A New Neuron Model Using Padé Approximants</a></h3>
-          <div class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</div>
-          <div class="pub-venue">IEEE International Conference on Image Processing (ICIP), 2024</div>
-          <div class="pub-desc">
-            In this paper, we introduce a brand new neuron model called Padé neurons, inspired by the Padé approximants, which is the best mathematical approximation of a transcendental function as a ratio of polynomials with different orders, and show that Paons are a super set of all other proposed neuron models.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh conf">Conference</span>
-            <a href="https://github.com/onur-keles/Paon" class="tagstress" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
-            <button class="tag bibtex-btn" data-bibtex="@inproceedings{keles2024paon,
+    <h2 class="year">2024</h2>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: super-resolution comparison">
+        <img src="assets/paon_paper_img.webp" width="1122" height="1200" loading="lazy" alt="Super-resolution comparison on the Barbara test image, with zoomed crops from different models">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP51287.2024.10648214" target="_blank" rel="noopener">Paon: A New Neuron Model Using Padé Approximants</a></h3>
+        <p class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp</p>
+        <p class="pub-venue"><span class="badge badge-conf">Conference</span> IEEE International Conference on Image Processing (ICIP), 2024</p>
+        <p class="pub-desc">Introduces Padé neurons (Paons), inspired by Padé approximants, the best approximation of a transcendental function as a ratio of polynomials, and shows that Paons are a superset of previously proposed neuron models.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/ICIP51287.2024.10648214" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="https://arxiv.org/abs/2403.11791" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2403.11791" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <a href="https://github.com/onur-keles/Paon" target="_blank" rel="noopener" class="chip"><i class="fa-brands fa-github"></i> Code</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@inproceedings{keles2024paon,
   title={Paon: A New Neuron Model Using Padé Approximants},
   author={Kele{\s}, Onur and Tekalp, A. Murat},
   booktitle={IEEE International Conference on Image Processing (ICIP)},
@@ -314,26 +287,25 @@
   organization={IEEE},
   doi={10.1109/ICIP51287.2024.10648214}
 }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-3">
-        <div class="pub-media">
-          <img src="assets/rd_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.48550/arXiv.2409.08772" target="_blank">The Practice of Averaging Rate-Distortion Curves over Testsets to Compare Learned Video Codecs Can Cause Misleading Conclusions</a></h3>
-          <div class="pub-authors">M. Akın Yılmaz, <span class="me">Onur Keleş</span>, A. Murat Tekalp</div>
-          <div class="pub-venue">arXiv ePrints, 2024</div>
-          <div class="pub-desc">
-            This paper aims to demonstrate how the prevalent practice in the learned video compression community of averaging rate-distortion (RD) curves across a test video set can lead to misleading conclusions in evaluating codec performance.
-          </div>
-          <div class="pub-tags">
-            <span class="tag">arXiv</span>
-            <button class="tag bibtex-btn" data-bibtex="@misc{yilmaz2024practiceaveragingratedistortioncurves,
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: hypothetical rate-distortion curves">
+        <img src="assets/rd_paper_img.webp" width="1146" height="822" loading="lazy" alt="Hypothetical rate–distortion curves of two codecs on two videos and their averages">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.48550/arXiv.2409.08772" target="_blank" rel="noopener">The Practice of Averaging Rate-Distortion Curves over Testsets to Compare Learned Video Codecs Can Cause Misleading Conclusions</a></h3>
+        <p class="pub-authors">M. Akın Yılmaz, <span class="me">Onur Keleş</span>, A. Murat Tekalp</p>
+        <p class="pub-venue"><span class="badge badge-preprint">Preprint</span> arXiv, 2024</p>
+        <p class="pub-desc">Shows how the common practice of averaging rate-distortion (RD) curves across a test set of videos can lead to misleading conclusions when comparing learned video codecs.</p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2409.08772" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2409.08772" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@misc{yilmaz2024practiceaveragingratedistortioncurves,
   title={The Practice of Averaging Rate-Distortion Curves over Testsets to Compare Learned Video Codecs Can Cause Misleading Conclusions},
-  author={Yılmaz, M. Akın and Kele{\s}, Onur and Tekalp, A. Murat},
+  author={Y{\i}lmaz, M. Ak{\i}n and Kele{\s}, Onur and Tekalp, A. Murat},
   year={2024},
   eprint={2409.08772},
   archivePrefix={arXiv},
@@ -341,418 +313,480 @@
   url={https://arxiv.org/abs/2409.08772},
   doi={10.48550/arXiv.2409.08772}
 }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-4">
-        <div class="pub-media">
-          <img src="assets/sor_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP42928.2021.9506260" target="_blank">Self-Organized Residual Blocks for Image Super-Resolution</a></h3>
-          <div class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp, Junaid Malik, Serkan Kıranyaz</div>
-          <div class="pub-venue">IEEE International Conference on Image Processing (ICIP), 2021</div>
-          <div class="pub-desc">
-            In this paper, we propose the concept of self-organized operational residual (SOR) blocks, and present hybrid network architectures combining regular residual and SOR blocks to strike a balance between the benefits of stronger non-linearity and the overall number of parameters.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh conf">Conference</span>
-            <button class="tag bibtex-btn" data-bibtex="@inproceedings{keles2021self,
-    title={Self-organized residual blocks for image super-resolution},
-    author={Keleş, Onur and Tekalp, A. Murat and Malik, Junaid and Kıranyaz, Serkan},
-    booktitle={IEEE International Conference on Image Processing (ICIP)},
-    pages={589--593},
-    year={2021},
-    organization={IEEE},
-    doi={10.1109/ICIP42928.2021.9506260}
-  }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
+    <h2 class="year">2021</h2>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: Self-ONN super-resolution results">
+        <img src="assets/sor_paper_img.webp" width="1200" height="855" loading="lazy" alt="Super-resolution crops comparing ground truth, Self-ONN and EDSR on a lake scene">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP42928.2021.9506260" target="_blank" rel="noopener">Self-Organized Residual Blocks for Image Super-Resolution</a></h3>
+        <p class="pub-authors"><span class="me">Onur Keleş</span>, A. Murat Tekalp, Junaid Malik, Serkan Kıranyaz</p>
+        <p class="pub-venue"><span class="badge badge-conf">Conference</span> IEEE International Conference on Image Processing (ICIP), 2021</p>
+        <p class="pub-desc">Proposes self-organized operational residual (SOR) blocks and hybrid architectures that combine regular residual and SOR blocks, balancing stronger non-linearity against the total number of parameters.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/ICIP42928.2021.9506260" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="https://arxiv.org/abs/2105.14926" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2105.14926" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@inproceedings{keles2021self,
+  title={Self-organized residual blocks for image super-resolution},
+  author={Kele{\s}, Onur and Tekalp, A. Murat and Malik, Junaid and K{\i}ranyaz, Serkan},
+  booktitle={IEEE International Conference on Image Processing (ICIP)},
+  pages={589--593},
+  year={2021},
+  organization={IEEE},
+  doi={10.1109/ICIP42928.2021.9506260}
+}"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-5">
-        <div class="pub-media">
-          <img src="assets/selfvae_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP42928.2021.9506041" target="_blank">Self-Organized Variational Autoencoders (Self-VAE) for Learned Image Compression</a></h3>
-          <div class="pub-authors">M. Akın Yılmaz, <span class="me">Onur Keleş</span>, Hilal Güven, A. Murat Tekalp, Junaid Malik, Serkan Kıranyaz</div>
-          <div class="pub-venue">IEEE International Conference on Image Processing (ICIP), 2021</div>
-          <div class="pub-desc">
-            In this paper, we propose to replace the convolutional and GDN layers in the variational autoencoder with self-organized operational layers, and propose a novel self-organized variational autoencoder (Self-VAE) architecture that benefits from stronger non-linearity.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh conf">Conference</span>
-            <button class="tag bibtex-btn" data-bibtex="@inproceedings{yilmaz2021self,
-    title={Self-organized variational autoencoders (self-vae) for learned image compression},
-    author={Yılmaz, M. Akın and Keleş, Onur and Güven, Hilal and Tekalp, A. Murat and Malik, Junaid and Kıranyaz, Serkan},
-    booktitle={IEEE International Conference on Image Processing (ICIP)},
-    pages={3732--3736},
-    year={2021},
-    organization={IEEE},
-    doi={10.1109/ICIP42928.2021.9506041}
-  }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: Self-VAE compression results">
+        <img src="assets/selfvae_paper_img.webp" width="1200" height="1034" loading="lazy" alt="Compression results on a portrait image comparing the original, Self-VAE, BPG and GDN">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/ICIP42928.2021.9506041" target="_blank" rel="noopener">Self-Organized Variational Autoencoders (Self-VAE) for Learned Image Compression</a></h3>
+        <p class="pub-authors">M. Akın Yılmaz, <span class="me">Onur Keleş</span>, Hilal Güven, A. Murat Tekalp, Junaid Malik, Serkan Kıranyaz</p>
+        <p class="pub-venue"><span class="badge badge-conf">Conference</span> IEEE International Conference on Image Processing (ICIP), 2021</p>
+        <p class="pub-desc">Replaces the convolutional and GDN layers of a variational autoencoder with self-organized operational layers, giving a Self-VAE architecture that benefits from stronger non-linearity.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/ICIP42928.2021.9506041" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="https://arxiv.org/abs/2105.12107" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2105.12107" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@inproceedings{yilmaz2021self,
+  title={Self-organized variational autoencoders (self-vae) for learned image compression},
+  author={Y{\i}lmaz, M. Ak{\i}n and Kele{\s}, Onur and G{\"u}ven, Hilal and Tekalp, A. Murat and Malik, Junaid and K{\i}ranyaz, Serkan},
+  booktitle={IEEE International Conference on Image Processing (ICIP)},
+  pages={3732--3736},
+  year={2021},
+  organization={IEEE},
+  doi={10.1109/ICIP42928.2021.9506041}
+}"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-6">
-        <div class="pub-media">
-          <img src="assets/psnr_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/PCS50896.2021.9477470" target="_blank">On the Computation of PSNR for a Set of Images or Video</a></h3>
-          <div class="pub-authors"><span class="me">Onur Keleş</span>, M. Akın Yılmaz, A. Murat Tekalp, Cansu Korkmaz, Zafer Doğan</div>
-          <div class="pub-venue">Picture Coding Symposium (PCS), 2021</div>
-          <div class="pub-desc">
-            This paper investigates different approaches to computing PSNR for sets of images, single video, and sets of video and the relation between them. We show that the difference depends on the distribution of MSE over the set of images or video, and that this distribution is task-dependent.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh conf">Conference</span>
-            <button class="tag bibtex-btn" data-bibtex="@inproceedings{keles2021psnr,
-    author={Keleş, Onur and Yılmaz, M. Akın and Tekalp, A. Murat and Korkmaz, Cansu and Doğan, Zafer},
-    booktitle={Picture Coding Symposium (PCS)}, 
-    title={On the computation of PSNR for a set of images or video}, 
-    year={2021},
-    pages={1--5},
-    organization={IEEE},
-    doi={10.1109/PCS50896.2021.9477470}
-  }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: MSE histogram and PSNR table">
+        <img src="assets/psnr_paper_img.webp" width="1200" height="1098" loading="lazy" alt="Histogram of MSE values over a set of images and a table of PSNR differences for the super-resolution task">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/PCS50896.2021.9477470" target="_blank" rel="noopener">On the Computation of PSNR for a Set of Images or Video</a></h3>
+        <p class="pub-authors"><span class="me">Onur Keleş</span>, M. Akın Yılmaz, A. Murat Tekalp, Cansu Korkmaz, Zafer Doğan</p>
+        <p class="pub-venue"><span class="badge badge-conf">Conference</span> Picture Coding Symposium (PCS), 2021</p>
+        <p class="pub-desc">Compares ways of computing PSNR for sets of images, single videos and sets of videos, showing that the difference depends on the distribution of MSE over the set, and that this distribution is task-dependent.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/PCS50896.2021.9477470" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="https://arxiv.org/abs/2104.14868" target="_blank" rel="noopener" class="chip"><i class="ai ai-arxiv"></i> arXiv</a>
+          <a href="https://arxiv.org/pdf/2104.14868" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@inproceedings{keles2021psnr,
+  author={Kele{\s}, Onur and Y{\i}lmaz, M. Ak{\i}n and Tekalp, A. Murat and Korkmaz, Cansu and Do{\u{g}}an, Zafer},
+  booktitle={Picture Coding Symposium (PCS)},
+  title={On the computation of PSNR for a set of images or video},
+  year={2021},
+  pages={1--5},
+  organization={IEEE},
+  doi={10.1109/PCS50896.2021.9477470}
+}"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
         </div>
       </div>
+    </article>
 
-      <div class="pub-card reveal delay-7">
-        <div class="pub-media">
-          <img src="assets/eye_paper_img.png" alt="Abstract visualization of Padé Neurons">
-        </div>
-        <div class="pub-info">
-          <h3 class="pub-title"><a href="https://doi.org/10.1109/IPTA.2019.8936098" target="_blank">Adjustment of Digital Screens to Compensate the Eye Refractive Errors via Deconvolution</a></h3>
-          <div class="pub-authors"><span class="me">Onur Keleş</span>, Emin Anarım</div>
-          <div class="pub-venue">International Conference on Image Processing Theory, Tools and Applications (IPTA), 2019</div>
-          <div class="pub-desc">
-            In this work, a method of adjustment on digital screens is proposed for the visually impaired people. By the point spread function of human eye being obtained, a digital screen or image can be changed by deconvolution method so that the patient can be given a clear vision.
-          </div>
-          <div class="pub-tags">
-            <span class="taghigh conf">Conference</span>
-            <button class="tag bibtex-btn" data-bibtex="@inproceedings{keles2019adjustmentofscreens,
-    author={Keleş, Onur and Anarım, Emin},
-    booktitle={Ninth International Conference on Image Processing Theory, Tools and Applications (IPTA)}, 
-    title={Adjustment of Digital Screens to Compensate the Eye Refractive Errors via Deconvolution}, 
-    year={2019},
-    pages={1--6},
-    organization={IEEE},
-    doi={10.1109/IPTA.2019.8936098}
-  }"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
-          </div>
+    <h2 class="year">2019</h2>
+    <article class="pub">
+      <button class="pub-fig" type="button" aria-label="Enlarge figure: refractive error compensation">
+        <img src="assets/eye_paper_img.webp" width="1200" height="982" loading="lazy" alt="An image adjusted by deconvolution next to the simulated image seen by the retina">
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title"><a href="https://doi.org/10.1109/IPTA.2019.8936098" target="_blank" rel="noopener">Adjustment of Digital Screens to Compensate the Eye Refractive Errors via Deconvolution</a></h3>
+        <p class="pub-authors"><span class="me">Onur Keleş</span>, Emin Anarım</p>
+        <p class="pub-venue"><span class="badge badge-conf">Conference</span> International Conference on Image Processing Theory, Tools and Applications (IPTA), 2019</p>
+        <p class="pub-desc">Proposes adjusting digital screens for visually impaired viewers: using the point spread function of the eye, the displayed image is pre-processed by deconvolution so that the viewer perceives a clearer image.</p>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/IPTA.2019.8936098" target="_blank" rel="noopener" class="chip"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <button class="chip bibtex-btn" type="button" data-bibtex="@inproceedings{keles2019adjustmentofscreens,
+  author={Kele{\s}, Onur and Anar{\i}m, Emin},
+  booktitle={Ninth International Conference on Image Processing Theory, Tools and Applications (IPTA)},
+  title={Adjustment of Digital Screens to Compensate the Eye Refractive Errors via Deconvolution},
+  year={2019},
+  pages={1--6},
+  organization={IEEE},
+  doi={10.1109/IPTA.2019.8936098}
+}"><i class="fa-solid fa-quote-right"></i> BibTeX</button>
         </div>
       </div>
-
-    </div>
+    </article>
   </section>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                     PROJECTS                                                          -->
-  <!-- ===================================================================================================================== -->
-  <section id="projects" class="section-container">
-    <h1 class="page-title reveal">Research Projects</h1>
-    <div class="grid">
-      <div class="card reveal-slide delay-1">
-        <h3 class="card-title">PadéNets in Image Super-Resolution and Compression</h3>
-        <div class="card-meta">Fall 2023 — Spring 2025</div>
-        <div class="card-desc">Koç University İş Bankası Artificial Intelligence (KUIS AI) Center, Koç University</div>
-      </div>
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">Explainable Deep Learning Approaches for Image and Video Restoration and Compression (120C156)</h3>
-        <div class="card-meta">Spring 2021 — Spring 2024</div>
-        <div class="card-desc">The Scientific and Technological Research Council of Türkiye (TÜBİTAK) Project, KUIS AI Center</div>
-      </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">Self-ONNs in Image Super-Resolution and Compression</h3>
-        <div class="card-meta">Spring 2020 — Spring 2021</div>
-        <div class="card-desc">Koç University İş Bankası Artificial Intelligence (KUIS AI) Center, Koç University</div>
-      </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">Image and Video Processing with Deep Learning (217E033)</h3>
-        <div class="card-meta">Fall 2019 — Spring 2021</div>
-        <div class="card-desc">The Scientific and Technological Research Council of Türkiye (TÜBİTAK) Project, KUIS AI Center</div>
-      </div>
-      <div class="card reveal-slide delay-5">
-        <h3 class="card-title">Adjustment of Digital Screen to Compensate the Eye Refractive Errors via Image Processing (19A02P1)</h3>
-        <div class="card-meta">Spring 2019</div>
-        <div class="card-desc">Boğaziçi University Scientific Research Project, Boğaziçi University</div>
-      </div>
-      <div class="card reveal-slide delay-6">
-        <h3 class="card-title">Automatic Punctuation Generation for Turkish</h3>
-        <div class="card-meta">Summer 2015 & Spring 2016</div>
-        <div class="card-desc">Boğaziçi University & Speech-Enabled Software Technologies (SESTEK)</div>
-      </div>
-    </div>
-  </section>
+  <!-- ================================== EXPERIENCE ================================== -->
+  <section id="page-experience" class="page" aria-labelledby="exp-title" hidden>
+    <h1 id="exp-title" class="page-title" tabindex="-1">Experience</h1>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                     SERVICE                                                           -->
-  <!-- ===================================================================================================================== -->
-  <section id="service" class="section-container">
-    <h1 class="page-title reveal">Professional Service</h1>
-    
-    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 1.5rem;" class="reveal delay-1">Teaching Experience</h2>
-    <div class="grid" style="margin-bottom: 4rem;">
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">ELEC406/506 - Digital Image and Video Processing</h3>
-        <div class="card-meta">Spring 2021; Fall 2022, 2024</div>
-        <div class="card-desc">Prepared and graded MATLAB coding homeworks for around 10 - 20 students in Koç University.</div>
-        <div class="card-tags"><span class="tag">Teaching Assistant</span></div>
-      </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">ELEC201 - Signals and Systems</h3>
-        <div class="card-meta">Spring 2022</div>
-        <div class="card-desc">Prepared and graded MATLAB coding homeworks for around 50 students in Koç University.</div>
-        <div class="card-tags"><span class="tag">Teaching Assistant</span></div>
-      </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">ELEC301 - Systems, Control and Communications</h3>
-        <div class="card-meta">Fall 2019 — 2021</div>
-        <div class="card-desc">Prepared problem sets; prepared and graded quizzes and MATLAB coding homeworks for around 60 - 70 students in Koç University.</div>
-        <div class="card-tags"><span class="tag">Teaching Assistant</span></div>
-      </div>
-      <div class="card reveal-slide delay-5">
-        <h3 class="card-title">ELEC303 - Digital Signal Processing</h3>
-        <div class="card-meta">Spring 2020 — 2021</div>
-        <div class="card-desc">Prepared problem sets; prepared and graded quizzes for around 20 students in Koç University.</div>
-        <div class="card-tags"><span class="tag">Teaching Assistant</span></div>
-      </div>
-    </div>
-
-    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 1.5rem;" class="reveal delay-6">Reviewership</h2>
-    <div class="grid">
-      <div class="card reveal-slide delay-7">
-        <h3 class="card-title">IEEE International Conference on Image Processing (ICIP)</h3>
-        <div class="card-meta">2022 — 2024</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================================================================== -->
-  <!--                                                  PRESENTATIONS                                                        -->
-  <!-- ===================================================================================================================== -->
-  <section id="presentations" class="section-container">
-    <h1 class="page-title reveal">Presentations</h1>
-    
-    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 1.5rem;" class="reveal delay-1">Conferences</h2>
-    <div class="grid" style="margin-bottom: 4rem;">
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">IEEE International Conference on Image Processing (ICIP)</h3>
-        <div class="card-meta">28 October 2024 · Abu Dhabi, UAE</div>
-        <div class="card-desc">MA1.L2: Advances in Neural Models</div>
-      </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">IEEE International Conference on Image Processing (ICIP)</h3>
-        <div class="card-meta">20, 22 September 2021 · Anchorage, Alaska, USA (online)</div>
-        <div class="card-desc">
-          MLR-APPL-IP-1: Machine learning for image processing 1
-          <br>SS-IVC-DL: Special Session: Optimized Image and Video Coding Using Deep Learning
-        </div>
-      </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">Picture Coding Symposium (PCS)</h3>
-        <div class="card-meta">29 June 2021 · Bristol, GBR (online)</div>
-        <div class="card-desc">PS1: Poster Session I</div>
-      </div>
-      <div class="card reveal-slide delay-5">
-        <h3 class="card-title">International Conference on Image Processing Theory, Tools & Applications (IPTA)</h3>
-        <div class="card-meta">6 November 2019 · İstanbul, TÜR</div>
-        <div class="card-desc">ORAL-1 P4-55</div>
-      </div>
-    </div>
-    
-    <h2 style="font-family: var(--display); color: var(--accent); margin-bottom: 1.5rem;" class="reveal delay-6">Invited Talks</h2>
-    <div class="grid">
-      <div class="card reveal-slide delay-7">
-        <h3 class="card-title">Endüstride Yapay Zeka Uygulamaları</h3>
-        <div class="card-meta">4 July 2024 · Ankara, TÜR</div>
-        <div class="card-desc"><a href="https://yazokulu.bilimakademisi.org/yapayogrenme/2024/tr/#home" target="_blank" class="card-desc">Bilim Akademisi Yapay Öğrenme Yaz Okulu TED Üniversitesi - Orta Doğu Teknik Üniversitesi (BAYÖYO TEDÜ-ODTÜ)</a></div>
-      </div>
-      <div class="card reveal-slide delay-8">
-        <h3 class="card-title">Self-Organized Operational Neural Networks in Image Super-Resolution</h3>
-        <div class="card-meta">9 February 2021 · İstanbul, TÜR</div>
-        <div class="card-desc"><a href="https://www.youtube.com/watch?v=lm_CZo77Jw8" target="_blank" class="card-desc">Koç University İş Bankası Artificial Intelligence (KUIS AI) Meetings</a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================================================================== -->
-  <!--                                            ACHIEVEMENTS AND AWARDS                                                    -->
-  <!-- ===================================================================================================================== -->
-  <section id="awards" class="section-container">
-    <h1 class="page-title reveal">Achievements and Awards</h1>
     <div class="timeline">
-      <div class="timeline-item reveal delay-1">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">Fall 2019 — Spring 2024</span>
-        <h3 class="timeline-title">Project Scholarship</h3>
-        <h4 class="timeline-subtitle"><a href="https://tubitak.gov.tr/tr" target="_blank" class="timeline-subtitle">The Scientific and Technological Research Council of Türkiye (TÜBİTAK)</a></h4>
+      <article class="org org-current">
+        <div class="org-head">
+          <h2 class="org-name"><a href="https://vidrush.ai/" target="_blank" rel="noopener">VidRush AI Studios</a></h2>
+          <span class="org-meta">Remote · Dubai, United Arab Emirates</span>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Media Research Lead</h3><span class="date">Dec 2026 — Present</span></div>
+          <ul>
+            <li>Leading and growing the team of research engineers, and guiding data engineering, for post-training of open video and image models.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name"><a href="https://www.codeway.co/" target="_blank" rel="noopener">Codeway Digital Services</a></h2>
+          <span class="org-meta">İstanbul, Türkiye</span>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Senior AI Research Scientist</h3><span class="date">Feb 2024 — Jun 2026</span></div>
+          <ul>
+            <li>Led a 4-person team developing lip synchronization, video dubbing and talking-head generation by post-training an open-source frontier model.</li>
+            <li>With the team, raised talking-head video generation from 90 FPS to 2800 FPS with higher fidelity using Gaussian splatting, enabling real-time deployment.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>AI Research Scientist</h3><span class="date">Feb 2023 — Feb 2024</span></div>
+          <ul>
+            <li>Developed a fast, efficient solution for multi-face recognition and separation for identity-specific face generation.</li>
+            <li>Within a team, improved the naturalness of a face reenactment model's outputs.</li>
+            <li>Contributed to Pixelup, Retake and FaceDance.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>AI Research Scientist <span class="muted">(part-time)</span></h3><span class="date">Oct 2022 — Feb 2023</span></div>
+          <ul>
+            <li>Doubled the output resolution of a top-chart mobile application for face image enhancement (Pixelup).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name"><a href="https://ai.ku.edu.tr/" target="_blank" rel="noopener">Koç University İş Bankası Artificial Intelligence (KUIS AI) Center</a></h2>
+          <span class="org-meta">İstanbul, Türkiye</span>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Doctoral Researcher</h3><span class="date">Sep 2019 — Mar 2025</span></div>
+          <p class="role-note">Full-time until Oct 2022, part-time afterwards.</p>
+          <ul>
+            <li>Proposed a novel, inherently non-linear neuron model (Padé neurons) and applied it to super-resolution and image compression, leading to a conference paper and a journal paper.</li>
+            <li>Earlier, researched self-organized operational neuron models for super-resolution and compression, published in three conference papers.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name"><a href="https://www.sestek.com/" target="_blank" rel="noopener">Speech-Enabled Software Technologies (SESTEK)</a></h2>
+          <span class="org-meta">İstanbul, Türkiye</span>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Software Specialist <span class="muted">(part-time)</span></h3><span class="date">Feb 2016 — Jun 2016</span></div>
+          <ul>
+            <li>Started development of text-to-speech (TTS) software for Chinese and prepared its dictionary.</li>
+            <li>Improved automatic punctuation of Turkish text produced by speech-to-text (STT) software.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Software Engineering Intern</h3><span class="date">Aug 2015 — Sep 2015</span></div>
+          <ul>
+            <li>Wrote software for automatic punctuation of speech-to-text transcriptions from scratch in the R&amp;D department.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org org-compact">
+        <div class="org-head">
+          <h2 class="org-name">Earlier internships</h2>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Engineering Intern, Huawei Communication <span class="muted">· İstanbul, Türkiye</span></h3><span class="date">Jun 2015 — Jul 2015</span></div>
+          <ul><li>Worked on gigabit passive optical network (GPON) technology in the Network Technology Department.</li></ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h3>Engineering Intern, <a href="https://www.aselsan.com/" target="_blank" rel="noopener">ASELSAN</a> <span class="muted">· Ankara, Türkiye</span></h3><span class="date">Aug 2014 — Sep 2014</span></div>
+          <ul><li>Implemented a compressive sampling algorithm with potential radar applications.</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================== EDUCATION =================================== -->
+  <section id="page-education" class="page" aria-labelledby="edu-title" hidden>
+    <h1 id="edu-title" class="page-title" tabindex="-1">Education</h1>
+
+    <div class="timeline">
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name">Ph.D. in Electrical &amp; Electronics Engineering</h2>
+          <span class="date">Sep 2019 — Mar 2025</span>
+        </div>
+        <div class="role">
+          <p class="org-sub"><a href="https://www.ku.edu.tr/" target="_blank" rel="noopener">Koç University</a>, İstanbul · GPA 4.00/4.00</p>
+          <ul>
+            <li>Dissertation: <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=5NNqZKwwGohPh6_KCcfp-s_6RyT8sqjYxtiJgLG-I-HWt4wwnRNeF3UEHV9FEI5C" target="_blank" rel="noopener"><em>Non-linear Neuron Modeling using Padé Approximants with Applications to Single Image Super-Resolution and Image Compression</em></a></li>
+            <li>Developed novel neuron models and applied them to image super-resolution, compression and classification.</li>
+            <li>Advisor: <a href="https://mysite.ku.edu.tr/mtekalp/" target="_blank" rel="noopener">Prof. A. Murat Tekalp</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name">M.Sc. in Electrical &amp; Electronics Engineering</h2>
+          <span class="date">Sep 2016 — Aug 2019</span>
+        </div>
+        <div class="role">
+          <p class="org-sub"><a href="https://bogazici.edu.tr/" target="_blank" rel="noopener">Boğaziçi University</a>, İstanbul · GPA 3.50/4.00</p>
+          <ul>
+            <li>Thesis: <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=aEzj_IdWAsjiSAfK3qwrBm_7wooHe7EWZp8nR6rc6x3UgXBmhBaKoEnwmJn4oHup" target="_blank" rel="noopener"><em>Vision Correction for the Visually Impaired via Digital Image Processing</em></a></li>
+            <li>Image processing techniques to improve the image quality perceived by visually impaired viewers.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name">B.Sc. in Electrical &amp; Electronics Engineering</h2>
+          <span class="date">Sep 2010 — Jun 2016</span>
+        </div>
+        <div class="role">
+          <p class="org-sub"><a href="https://bogazici.edu.tr/" target="_blank" rel="noopener">Boğaziçi University</a>, İstanbul · GPA 3.24/4.00</p>
+          <ul>
+            <li>Design project: Automatic Punctuation Generation for Turkish.</li>
+            <li>Specialized in signal and image processing.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org">
+        <div class="org-head">
+          <h2 class="org-name">Exchange Program, Chinese Language and Culture</h2>
+          <span class="date">Feb 2014 — Jul 2014</span>
+        </div>
+        <div class="role">
+          <p class="org-sub">Shanghai University, Shanghai, China · Score 90/100</p>
+          <ul>
+            <li>Chinese language and culture education.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="org org-compact">
+        <div class="org-head">
+          <h2 class="org-name">High School, Mathematics and Science Track</h2>
+          <span class="date">Sep 2006 — Jun 2010</span>
+        </div>
+        <div class="role">
+          <p class="org-sub">Aksaray Science High School, Aksaray, Türkiye · Score 92.52/100</p>
+          <ul>
+            <li>Graduated second in the school.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== RESEARCH & SERVICE ============================== -->
+  <section id="page-research" class="page" aria-labelledby="res-title" hidden>
+    <h1 id="res-title" class="page-title" tabindex="-1">Research &amp; Service</h1>
+
+    <h2 class="section-title">Research Projects</h2>
+    <ul class="list">
+      <li><div><strong>PadéNets in Image Super-Resolution and Compression</strong><span class="list-sub">KUIS AI Center, Koç University</span></div><span class="date">2023 — 2025</span></li>
+      <li><div><strong>Explainable Deep Learning Approaches for Image and Video Restoration and Compression</strong> <span class="muted">(TÜBİTAK 120C156)</span><span class="list-sub">TÜBİTAK project, KUIS AI Center</span></div><span class="date">2021 — 2024</span></li>
+      <li><div><strong>Self-ONNs in Image Super-Resolution and Compression</strong><span class="list-sub">KUIS AI Center, Koç University</span></div><span class="date">2020 — 2021</span></li>
+      <li><div><strong>Image and Video Processing with Deep Learning</strong> <span class="muted">(TÜBİTAK 217E033)</span><span class="list-sub">TÜBİTAK project, KUIS AI Center</span></div><span class="date">2019 — 2021</span></li>
+      <li><div><strong>Adjustment of Digital Screens to Compensate the Eye Refractive Errors via Image Processing</strong> <span class="muted">(19A02P1)</span><span class="list-sub">Boğaziçi University Scientific Research Project</span></div><span class="date">2019</span></li>
+      <li><div><strong>Automatic Punctuation Generation for Turkish</strong><span class="list-sub">Boğaziçi University &amp; SESTEK</span></div><span class="date">2015 — 2016</span></li>
+    </ul>
+
+    <h2 class="section-title">Invited Talks</h2>
+    <ul class="list">
+      <li><div><strong>Endüstride Yapay Zeka Uygulamaları</strong> <span class="muted">(AI Applications in Industry)</span><span class="list-sub"><a href="https://yazokulu.bilimakademisi.org/yapayogrenme/2024/tr/#home" target="_blank" rel="noopener">Bilim Akademisi Yapay Öğrenme Yaz Okulu</a> (BAYÖYO), TED University – METU · Ankara, Türkiye</span></div><span class="date">4 Jul 2024</span></li>
+      <li><div><strong>Self-Organized Operational Neural Networks in Image Super-Resolution</strong><span class="list-sub">KUIS AI Meetings, Koç University · İstanbul, Türkiye · <a href="https://www.youtube.com/watch?v=lm_CZo77Jw8" target="_blank" rel="noopener">Watch the talk</a></span></div><span class="date">9 Feb 2021</span></li>
+    </ul>
+
+    <h2 class="section-title">Conference Presentations</h2>
+    <ul class="list">
+      <li><div><strong>IEEE International Conference on Image Processing (ICIP 2024)</strong><span class="list-sub">MA1.L2: Advances in Neural Models · Abu Dhabi, UAE</span></div><span class="date">28 Oct 2024</span></li>
+      <li><div><strong>IEEE International Conference on Image Processing (ICIP 2021)</strong><span class="list-sub">MLR-APPL-IP-1: Machine Learning for Image Processing 1 · SS-IVC-DL: Special Session on Optimized Image and Video Coding Using Deep Learning · Anchorage, Alaska, USA (online)</span></div><span class="date">20, 22 Sep 2021</span></li>
+      <li><div><strong>Picture Coding Symposium (PCS 2021)</strong><span class="list-sub">PS1: Poster Session I · Bristol, UK (online)</span></div><span class="date">29 Jun 2021</span></li>
+      <li><div><strong>International Conference on Image Processing Theory, Tools &amp; Applications (IPTA 2019)</strong><span class="list-sub">ORAL-1, P4-55 · İstanbul, Türkiye</span></div><span class="date">6 Nov 2019</span></li>
+    </ul>
+
+    <h2 class="section-title">Teaching Assistant, Koç University</h2>
+    <ul class="list">
+      <li><div><strong>ELEC 406/506 — Digital Image and Video Processing</strong><span class="list-sub">Prepared and graded MATLAB coding assignments for around 10–20 students.</span></div><span class="date">Spr 2021 · Fall 2022, 2024</span></li>
+      <li><div><strong>ELEC 201 — Signals and Systems</strong><span class="list-sub">Prepared and graded MATLAB coding assignments for around 50 students.</span></div><span class="date">Spr 2022</span></li>
+      <li><div><strong>ELEC 301 — Systems, Control and Communications</strong><span class="list-sub">Prepared problem sets; prepared and graded quizzes and MATLAB coding assignments for around 60–70 students.</span></div><span class="date">Fall 2019 — 2021</span></li>
+      <li><div><strong>ELEC 303 — Digital Signal Processing</strong><span class="list-sub">Prepared problem sets; prepared and graded quizzes for around 20 students.</span></div><span class="date">Spr 2020 — 2021</span></li>
+    </ul>
+
+    <h2 class="section-title">Reviewing</h2>
+    <ul class="list">
+      <li><div><strong>IEEE International Conference on Image Processing (ICIP)</strong></div><span class="date">2022 — 2024</span></li>
+    </ul>
+  </section>
+
+  <!-- ============================= ACHIEVEMENTS & AWARDS ============================ -->
+  <section id="page-awards" class="page" aria-labelledby="awards-title" hidden>
+    <h1 id="awards-title" class="page-title" tabindex="-1">Achievements &amp; Awards</h1>
+
+    <h2 class="section-title">Scholarships &amp; Academic Honors</h2>
+    <div class="timeline timeline-cards">
+      <article class="tl-item">
+        <div class="role">
+          <div class="role-head"><h3>Project Scholarship</h3><span class="date">Fall 2019 — Spr 2024</span></div>
+          <p class="role-sub"><a href="https://tubitak.gov.tr/" target="_blank" rel="noopener">The Scientific and Technological Research Council of Türkiye (TÜBİTAK)</a></p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="role">
+          <div class="role-head"><h3>Scientific Research Project Scholarship</h3><span class="date">Spr 2019</span></div>
+          <p class="role-sub">Boğaziçi University</p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="role">
+          <div class="role-head"><h3>Academic Personnel and Graduate Education Entrance Exam (ALES)</h3><span class="date">Sep 2018</span></div>
+          <p class="role-sub">National graduate admissions exam</p>
+          <p class="stat">41st of around 120,000 participants in Türkiye</p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="role">
+          <div class="role-head"><h3>2210-A Graduate Scholarship</h3><span class="date">Fall 2016 — Fall 2018</span></div>
+          <p class="role-sub"><a href="https://tubitak.gov.tr/" target="_blank" rel="noopener">The Scientific and Technological Research Council of Türkiye (TÜBİTAK)</a></p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <div class="role">
+          <div class="role-head"><h3>University Placement Exam (YGS–LYS)</h3><span class="date">Jun 2010</span></div>
+          <p class="role-sub">National university placement exam</p>
+          <p class="stat">485th of 1.8 million participants in Türkiye</p>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-title">Competitions</h2>
+    <div class="cards">
+      <div class="card card-accent">
+        <p class="glance-label">1999 — 2010</p>
+        <h3><i class="fa-solid fa-chess-knight"></i> Chess Competitions</h3>
+        <p>A total of 13 gold, silver and bronze medals and 2 cups in chess competitions across Türkiye.</p>
       </div>
-      <div class="timeline-item reveal delay-2">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">Spring 2019</span>
-        <h3 class="timeline-title">Scientific Research Project Scholarship</h3>
-        <h4 class="timeline-subtitle"><a href="https://bogazici.edu.tr/" target="_blank" class="timeline-subtitle">Boğaziçi University</a></h4>
+      <div class="card card-accent">
+        <p class="glance-label">2006</p>
+        <h3><i class="fa-solid fa-square-root-variable"></i> Kılıçarslan Mathematics Olympiad</h3>
+        <p>3rd place, Kayseri, Türkiye.</p>
       </div>
-      <div class="timeline-item reveal delay-3">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">September 2018</span>
-        <h3 class="timeline-title">Academic Personnel and Graduate Education Entrance Exam (ALES)</h3>
-        <p class="timeline-desc">National graduate admissions exam; ranked 41st out of around 120,000 participants in Türkiye.</p>
-      </div>
-      <div class="timeline-item reveal delay-4">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">Fall 2016 — Fall 2018</span>
-        <h3 class="timeline-title">2210-A Scholarship</h3>
-        <h4 class="timeline-subtitle"><a href="https://tubitak.gov.tr/tr" target="_blank" class="timeline-subtitle">The Scientific and Technological Research Council of Türkiye (TÜBİTAK)</a></h4>
-      </div>
-      <div class="timeline-item reveal delay-5">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">June 2010</span>
-        <h3 class="timeline-title">University Placement Exam (YGS and LYS)</h3>
-        <p class="timeline-desc">National university placement exam; ranked 485th out of 1.8 million participants in Türkiye.</p>
-      </div>
-      <div class="timeline-item reveal delay-6">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">2006</span>
-        <h3 class="timeline-title">Mathematics Olympiad</h3>
-        <p class="timeline-desc">3rd place in Kılıçarslan Mathematics Olympiad while in Kayseri, Türkiye.</p>
-      </div>
-      <div class="timeline-item reveal delay-7">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">2003</span>
-        <h3 class="timeline-title">Turkish National Folk Dance Competition</h3>
-        <p class="timeline-desc">1st place in the nation-wide contest while in Aydın, Türkiye.</p>
-      </div>
-      <div class="timeline-item reveal delay-8">
-        <div class="timeline-marker"></div>
-        <span class="timeline-date">1999 — 2010</span>
-        <h3 class="timeline-title">Chess Competitions</h3>
-        <p class="timeline-desc">Total of 13 gold, silver, and bronze medals and 2 cups in chess competitions in Türkiye.</p>
+      <div class="card card-accent">
+        <p class="glance-label">2003</p>
+        <h3><i class="fa-solid fa-trophy"></i> Turkish National Folk Dance Competition</h3>
+        <p>1st place in the nationwide contest, Aydın, Türkiye.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                       SKILLS                                                          -->
-  <!-- ===================================================================================================================== -->
-  <section id="skills" class="section-container">
-    <h1 class="page-title reveal">Skills and Abilities</h1>
-    <div class="grid">
-      <div class="card reveal-slide delay-1">
-        <h3 class="card-title">Programming</h3>
-        <div class="card-tags"><span class="tagstress">Python</span><span class="tagstress">MATLAB</span><span class="tag">C/C++</span><span class="tag">C#</span><span class="tag">VHDL</span><span class="tag">PIC C</span></div>
+  <!-- ===================================== SKILLS =================================== -->
+  <section id="page-skills" class="page" aria-labelledby="skills-title" hidden>
+    <h1 id="skills-title" class="page-title" tabindex="-1">Skills</h1>
+
+    <div class="skill-grid">
+      <div class="card">
+        <h3><i class="fa-solid fa-code"></i> Programming</h3>
+        <div class="tags"><span class="tag tag-strong">Python</span><span class="tag tag-strong">MATLAB</span><span class="tag tag-strong">C/C++</span><span class="tag">C#</span><span class="tag">VHDL</span><span class="tag">PIC C</span></div>
       </div>
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">Frameworks</h3>
-        <div class="card-tags"><span class="tagstress">PyTorch</span><span class="tagstress">NumPy</span><span class="tagstress">OpenCV</span></div>
+      <div class="card">
+        <h3><i class="fa-solid fa-layer-group"></i> Frameworks</h3>
+        <div class="tags"><span class="tag tag-strong">PyTorch</span><span class="tag tag-strong">NumPy</span><span class="tag tag-strong">OpenCV</span></div>
       </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">Languages</h3>
-        <div class="card-tags"><span class="tagstress">Turkish</span><span class="tagstress">English</span><span class="tag">Chinese</span></div>
+      <div class="card">
+        <h3><i class="fa-solid fa-language"></i> Languages</h3>
+        <div class="tags"><span class="tag tag-strong">Turkish</span><span class="tag tag-strong">English</span><span class="tag">Chinese</span></div>
       </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">Document Creation</h3>
-        <div class="card-tags"><span class="tagstress">LaTeX</span><span class="tagstress">Microsoft Office</span><span class="tagstress">LibreOffice</span></div>
-      </div>
-      <div class="card reveal-slide delay-5">
-        <h3 class="card-title">CAD Software</h3>
-        <div class="card-tags"><span class="tagstress">OrCAD</span><span class="tag">PSpice</span><span class="tag">Proteus</span><span class="tag">Xilinx</span></div>
+      <div class="card">
+        <h3><i class="fa-solid fa-microchip"></i> CAD &amp; Electronics Design</h3>
+        <div class="tags"><span class="tag">OrCAD</span><span class="tag">PSpice</span><span class="tag">Proteus</span><span class="tag">Xilinx</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                              COMMUNITY INVOLVEMENT                                                    -->
-  <!-- ===================================================================================================================== -->
-  <section id="community" class="section-container">
-    <h1 class="page-title reveal">Community Involvement</h1>
-    <div class="grid">
-      <div class="card reveal-slide delay-1">
-        <h3 class="card-title">Boğaziçi Zeybek Ekibi</h3>
-        <div class="card-meta">July 2013 — Current</div>
-        <div class="card-desc">A <a href="https://www.instagram.com/bogazicizeybek/" target="_blank" class="card-desc">group</a> of people <a href="https://www.youtube.com/@bogazicizeybekekibi" target="_blank" class="card-desc">working</a> to keep a fading culture alive in Boğaziçi University.</div>
-        <div class="card-tags"><span class="taghigh">Founder Member</span><span class="taghigh">Certified Trainer</span></div>
+  <!-- ================================ BEYOND RESEARCH =============================== -->
+  <section id="page-beyond" class="page" aria-labelledby="beyond-title" hidden>
+    <h1 id="beyond-title" class="page-title" tabindex="-1">Beyond Research</h1>
+
+    <article class="feature">
+      <div class="feature-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
+      <div>
+        <h2 class="feature-title">Boğaziçi Zeybek Ekibi</h2>
+        <p class="feature-meta">Founding member &amp; certified trainer · 2013 — Present</p>
+        <p>A group at Boğaziçi University working to keep the fading zeybek folk-dance culture alive.
+          Follow them on <a href="https://www.instagram.com/bogazicizeybek/" target="_blank" rel="noopener">Instagram</a>
+          and <a href="https://www.youtube.com/@bogazicizeybekekibi" target="_blank" rel="noopener">YouTube</a>.</p>
       </div>
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">BU Zhong Chinese Language and Culture Club</h3>
-        <div class="card-meta">Fall 2014</div>
-        <div class="card-desc">Boğaziçi University</div>
+    </article>
+
+    <div class="cards">
+      <div class="card">
+        <h3><i class="fa-solid fa-music"></i> Music &amp; Dance</h3>
+        <p>Playing instruments (especially the bağlama) and performing Turkish folk dances (especially zeybek).</p>
       </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">BUEC Electro-Technology Club / IEEE</h3>
-        <div class="card-meta">Fall 2012 — Spring 2013</div>
-        <div class="card-desc">IEEE Student Branch in Boğaziçi University.</div>
-        <div class="card-tags"><span class="taghigh">Member of BoD</span></div>
+      <div class="card">
+        <h3><i class="fa-solid fa-chess-knight"></i> Strategy &amp; Games</h3>
+        <p>Chess (13 medals and 2 cups in competitions across Türkiye) and contract bridge.</p>
       </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">Boğaziçi Chess Club</h3>
-        <div class="card-meta">Fall 2011</div>
-        <div class="card-desc">Boğaziçi University</div>
+      <div class="card">
+        <h3><i class="fa-solid fa-person-swimming"></i> Sports &amp; Athletics</h3>
+        <p>Swimming, handball and volleyball.</p>
       </div>
-      <div class="card reveal-slide delay-5">
-        <h3 class="card-title">Boğaziçi University IT Club (COMPEC)</h3>
-        <div class="card-meta">Fall 2011</div>
-        <div class="card-desc">Boğaziçi University</div>
-      </div>
-      <div class="card reveal-slide delay-6">
-        <h3 class="card-title">Engineering Society (ENSO)</h3>
-        <div class="card-meta">Fall 2011</div>
-        <div class="card-desc">Boğaziçi University</div>
-      </div>
-      <div class="card reveal-slide delay-7">
-        <h3 class="card-title">Radio Boğaziçi</h3>
-        <div class="card-meta">Spring 2011</div>
-        <div class="card-desc">Boğaziçi University</div>
+      <div class="card">
+        <h3><i class="fa-solid fa-book-open"></i> Leisure</h3>
+        <p>Movies, books and travelling.</p>
       </div>
     </div>
+
+    <h2 class="section-title">Community Involvement, <span lang="tr">Boğaziçi</span> University</h2>
+    <ul class="list">
+      <li><div><strong>BU Zhong Chinese Language and Culture Club</strong></div><span class="date">Fall 2014</span></li>
+      <li><div><strong>BUEC Electro-Technology Club / IEEE Student Branch</strong><span class="list-sub">Member of the Board of Directors</span></div><span class="date">Fall 2012 — Spr 2013</span></li>
+      <li><div><strong>Boğaziçi Chess Club</strong></div><span class="date">Fall 2011</span></li>
+      <li><div><strong>Boğaziçi University IT Club (COMPEC)</strong></div><span class="date">Fall 2011</span></li>
+      <li><div><strong>Engineering Society (ENSO)</strong></div><span class="date">Fall 2011</span></li>
+      <li><div><strong>Radio Boğaziçi</strong></div><span class="date">Spr 2011</span></li>
+    </ul>
   </section>
 
-  <!-- ===================================================================================================================== -->
-  <!--                                                      HOBBIES                                                          -->
-  <!-- ===================================================================================================================== -->
-  <section id="hobbies" class="section-container">
-    <h1 class="page-title reveal">Hobbies</h1>
-    <div class="grid">
-      <div class="card reveal-slide delay-1">
-        <h3 class="card-title">Music & Dance</h3>
-        <div class="card-desc">Playing instruments (especially bağlama) and performing Turkish folk dances (especially zeybek).</div>
-      </div>
-      <div class="card reveal-slide delay-2">
-        <h3 class="card-title">Strategy & Games</h3>
-        <div class="card-desc">Chess (totally 13 gold, silver and bronze medals and 2 cups in chess competitions in Türkiye), and contract bridge.</div>
-      </div>
-      <div class="card reveal-slide delay-3">
-        <h3 class="card-title">Sports & Athletics</h3>
-        <div class="card-desc">Swimming, handball, and volleyball.</div>
-      </div>
-      <div class="card reveal-slide delay-4">
-        <h3 class="card-title">Leisure</h3>
-        <div class="card-desc">Movies, books and traveling.</div>
-      </div>
-    </div>
-  </section>
-
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Onur Keleş</span>
+  </footer>
 </main>
 
-<div class="modal-overlay" id="bibtexModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <span>Citation (BibTeX)</span>
-      <button class="close-btn" id="closeModal">&times;</button>
-    </div>
-    <div class="bibtex-code" id="bibtexText"></div>
-    <button class="copy-btn" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy to Clipboard</button>
+<!-- BibTeX dialog -->
+<dialog class="modal" id="bibtexModal" aria-labelledby="bibtexHeading">
+  <div class="modal-header">
+    <h2 id="bibtexHeading">Cite (BibTeX)</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
   </div>
-</div>
+  <pre class="bibtex-code" id="bibtexText"></pre>
+  <button class="btn btn-primary btn-block" type="button" id="copyBibtex"><i class="fa-regular fa-copy"></i> Copy to clipboard</button>
+</dialog>
+
+<!-- Figure lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn lightbox-close" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightboxImg" src="" alt="">
+</dialog>
 
 <script src="scripts.js"></script>
-
 </body>
 </html>

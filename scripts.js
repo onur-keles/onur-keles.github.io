@@ -54,7 +54,18 @@
   }
 
   function current() { return (location.hash || '#home').slice(1); }
-  window.addEventListener('hashchange', function () { show(current()); });
+  window.addEventListener('hashchange', function () { show(current()); trackView(); });
+
+  /* Google Analytics only counts the first page load by itself. Sections change with #links,
+     so each section switch is sent as its own page view, named by the section's tab title. */
+  function trackView() {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: location.href
+      });
+    }
+  }
   show(current());
 
   /* ---------------- Mobile menu ---------------- */
